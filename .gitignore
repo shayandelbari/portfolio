@@ -23,3 +23,6 @@ vite.config.ts.timestamp-*
 
 # Assets
 /assets
+# Paraglide
+src/lib/paraglide
+project.inlang/cache/

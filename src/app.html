@@ -1,33 +1,75 @@
 <!doctype html>
-<html lang="en" class="dark">
-	<head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LC3RB1XRJF"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
 
-      gtag('config', 'G-LC3RB1XRJF');
-    </script>
+<html
+	lang="%paraglide.lang%"
+	class="dark"
+	dir="%paraglide.dir%"
+>
+	<head>
+		<!-- Google tag (gtag.js) -->
+
+		<script
+			async
+			src="https://www.googletagmanager.com/gtag/js?id=G-LC3RB1XRJF"
+		></script>
+
+		<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LC3RB1XRJF');</script>
 		<!-- google font (Iter) -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+		<link
+			rel="preconnect"
+			href="https://fonts.googleapis.com"
+		/>
+
+		<link
+			rel="preconnect"
+			href="https://fonts.gstatic.com"
+			crossorigin
+		/>
+
 		<link
 			href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
 			rel="stylesheet"
 		/>
 
 		<meta charset="utf-8" />
-		<link rel="icon" type="image/png" href="%sveltekit.assets%/favicon-96x96.png" sizes="96x96" />
-		<link rel="icon" type="image/svg+xml" href="%sveltekit.assets%/favicon.svg" />
-		<link rel="shortcut icon" href="%sveltekit.assets%/favicon.ico" />
-		<link rel="apple-touch-icon" sizes="180x180" href="%sveltekit.assets%/apple-touch-icon.png" />
-		<link rel="manifest" href="%sveltekit.assets%/site.webmanifest" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<link
+			rel="icon"
+			type="image/png"
+			href="%sveltekit.assets%/favicon-96x96.png"
+			sizes="96x96"
+		/>
+
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="%sveltekit.assets%/favicon.svg"
+		/>
+
+		<link
+			rel="shortcut icon"
+			href="%sveltekit.assets%/favicon.ico"
+		/>
+
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="%sveltekit.assets%/apple-touch-icon.png"
+		/>
+
+		<link
+			rel="manifest"
+			href="%sveltekit.assets%/site.webmanifest"
+		/>
+
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1"
+		/>
+
 		%sveltekit.head%
 	</head>
-	<body data-sveltekit-preload-data="hover">
-		<div style="display: contents">%sveltekit.body%</div>
-	</body>
+
+	<body data-sveltekit-preload-data="hover"><div style="display: contents">%sveltekit.body%</div></body>
 </html>

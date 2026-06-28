@@ -15,6 +15,7 @@
 		"sync:force": "npx ts-node ./scripts/sync.ts --force"
 	},
 	"devDependencies": {
+		"@inlang/paraglide-js": "^2.18.2",
 		"@sveltejs/adapter-auto": "^3.3.1",
 		"@sveltejs/enhanced-img": "^0.4.4",
 		"@sveltejs/kit": "^2.68.0",
