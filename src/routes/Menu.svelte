@@ -1,19 +1,20 @@
 <script lang="ts">
-	import { Socials, ToggleTheme } from '$lib/components';
+	import { LanguageToggle, Socials, ToggleTheme } from '$lib/components';
 	import { Button } from '$lib/components/ui/button';
 	import { Separator } from '$lib/components/ui/separator';
 	import { Resume } from '$lib/data';
 	import { Bars_3 } from '$lib/icons';
+	import { m } from '$lib/paraglide/messages.js';
 	import { scrollToSection } from '$lib/utils/scrollToSection';
 	import { useSectionObserver } from '$lib/utils/useSectionObserver';
 	import { fade, fly } from 'svelte/transition';
 
 	export const menuItems = [
-		{ name: 'About', id: 'about' },
-		{ name: 'Experience', id: 'experience' },
-		{ name: 'Skills', id: 'skills' },
-		{ name: 'Projects', id: 'projects' },
-		{ name: 'Contact', id: 'contact' }
+		{ id: 'about', label: () => m.menu_about() },
+		{ id: 'experience', label: () => m.menu_experience() },
+		{ id: 'skills', label: () => m.menu_skills() },
+		{ id: 'projects', label: () => m.menu_projects() },
+		{ id: 'contact', label: () => m.menu_contact() }
 	];
 
 	const offset = 90;
@@ -66,17 +67,18 @@
 							class="hover:text-primary transition-colors duration-200
                 			{activeId === item.id ? 'text-primary font-bold' : ''}"
 						>
-							{item.name}
+							{item.label()}
 						</a>
 					</li>
 				{/each}
 			</ul>
 		</div>
 		<div class="flex flex-row items-center justify-end space-x-4">
-			<ToggleTheme />
+			<LanguageToggle />
 			<div class="hidden flex-row items-center space-x-4 lg:flex">
+				<ToggleTheme />
 				<Socials />
-				<Button href={Resume} size="sm">Resume</Button>
+				<Button href={Resume} size="sm">{m.menu_resume()}</Button>
 			</div>
 			<Button
 				aria-label="Toggle Menu"
@@ -116,16 +118,20 @@
 							}}
 							class="hover:text-primary"
 						>
-							{item.name}
+							{item.label()}
 						</a>
 					</li>
 				{/each}
+				<Separator />
+				<div class="px-8">
+					<ToggleTheme />
+				</div>
 				<Separator />
 				<div class="flex flex-row items-center space-x-4 px-8">
 					<Socials />
 				</div>
 				<Separator />
-				<Button href={Resume} class="mx-8">Resume</Button>
+				<Button href={Resume} class="mx-8">{m.menu_resume()}</Button>
 			</ul>
 		</div>
 	</div>
