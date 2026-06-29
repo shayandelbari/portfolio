@@ -1,8 +1,9 @@
 <script lang="ts">
 	import skills from '$lib/data/skills';
+	import { m } from '$lib/paraglide/messages.js';
 </script>
 
-<h1 class="mb-5 text-3xl font-semibold">Skills</h1>
+<h1 class="mb-5 text-3xl font-semibold">{m.skills_heading()}</h1>
 
 <div class="flex flex-wrap gap-4">
 	{#each skills as skill}

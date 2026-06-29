@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Top } from '$lib/icons';
+	import { m } from '$lib/paraglide/messages.js';
 
 	let { showAt }: { showAt: number } = $props();
 
@@ -18,7 +19,7 @@
 
 <button
 	onclick={gotoTop}
-	aria-label="Scroll to top"
+	aria-label={m.to_top_label()}
 	class="bg-foreground fixed right-5 bottom-5 h-fit w-fit rounded-full p-2 duration-300"
 	class:translate-x-0={showButton}
 	class:translate-x-16={!showButton}

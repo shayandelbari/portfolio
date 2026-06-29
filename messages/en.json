@@ -1,4 +1,25 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"hello_world": "Hello, {name} from en!"
+	"hello_world": "Hello, {name} from en!",
+	"hero_greeting_line_1": "Hi there,",
+	"hero_greeting_line_2": "my name is Shayan",
+	"hero_intro_paragraph": "I have a passion for creating beautiful and functional designs, both in code and graphics. With a background in both development and design, I bring a unique perspective to every project I work on.",
+	"menu_about": "About",
+	"menu_experience": "Experience",
+	"menu_skills": "Skills",
+	"menu_projects": "Projects",
+	"menu_contact": "Contact",
+	"menu_resume": "Resume",
+	"about_heading": "About Me",
+	"about_content": "Enthusiastic Computer Programming student at LaSalle College with hands-on experience in modern web development (React, Svelte, Next.js) and backend programming (Python, Rust, SQL). Proficient in designing and deploying responsive websites, optimizing performance, and managing WordPress-based platforms. Currently enhancing skills in Rust and improving French language proficiency through formal education. Eager to apply my technical skills and passion for continuous learning in a professional setting.",
+	"experience_heading": "Professional Experience",
+	"skills_heading": "Skills",
+	"projects_heading": "Projects",
+	"projects_more_text": "For more projects visit my GitHub account",
+	"contact_heading": "Contact me",
+	"contact_resume_link": "Download my resume",
+	"project_card_show_more": "Show more",
+	"project_card_popup_label": "Show popup",
+	"to_top_label": "Scroll to top",
+	"error_go_home": "Go to Home Page"
 }

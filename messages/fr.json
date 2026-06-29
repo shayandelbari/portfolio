@@ -1,4 +1,25 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"hello_world": "Hello, {name} from fr!"
+	"hello_world": "Hello, {name} from fr!",
+	"hero_greeting_line_1": "Salut,",
+	"hero_greeting_line_2": "je m'appelle Shayan",
+	"hero_intro_paragraph": "Je suis passionné par la création de designs esthétiques et fonctionnels, autant dans le code que dans le graphisme. Fort d'une expérience en développement et en design, j'apporte une perspective unique à chaque projet sur lequel je travaille.",
+	"menu_about": "À propos",
+	"menu_experience": "Expérience",
+	"menu_skills": "Compétences",
+	"menu_projects": "Projets",
+	"menu_contact": "Contact",
+	"menu_resume": "CV",
+	"about_heading": "À propos de moi",
+	"about_content": "Étudiant enthousiaste en Programmation Informatique au Collège LaSalle avec une expérience pratique en développement web moderne (React, Svelte, Next.js) et en programmation backend (Python, Rust, SQL). Compétent dans la conception et le déploiement de sites web responsifs, l'optimisation des performances et la gestion de plateformes WordPress. Améliore actuellement ses compétences en Rust et sa maîtrise du français grâce à une formation académique. Désireux d'appliquer ses compétences techniques et sa passion pour l'apprentissage continu dans un environnement professionnel.",
+	"experience_heading": "Expérience professionnelle",
+	"skills_heading": "Compétences",
+	"projects_heading": "Projets",
+	"projects_more_text": "Pour plus de projets, visitez mon compte GitHub",
+	"contact_heading": "Contactez-moi",
+	"contact_resume_link": "Télécharger mon CV",
+	"project_card_show_more": "Voir plus",
+	"project_card_popup_label": "Afficher la popup",
+	"to_top_label": "Retour en haut",
+	"error_go_home": "Aller à la page d'accueil"
 }

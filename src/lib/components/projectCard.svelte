@@ -6,6 +6,7 @@
 	import * as Card from '$lib/components/ui/card';
 	// file downloaded from https://github.com/anuraghazra/github-readme-stats/blob/master/src/common/languageColors.json
 	import languageColors from '$lib/data/languageColors.json';
+	import { m } from '$lib/paraglide/messages.js';
 
 	function getLanguageColor(language: string): string {
 		return language in languageColors
@@ -15,7 +16,7 @@
 
 	let { project, popup = true }: { project: Project; popup?: boolean } = $props();
 	let show: boolean = $state(false);
-	let color = getLanguageColor(project.language);
+	const color = $derived(getLanguageColor(project.language));
 
 	const openPopup = () => {
 		show = true;
@@ -37,7 +38,7 @@
 		<Card.Description class="line-clamp-3">{project.shortDescription}</Card.Description>
 	</Card.Content>
 	<Card.Footer class="mt-auto pt-4">
-		<Button onclick={openPopup} class="w-full" aria-label="Show popup">Show more</Button>
+		<Button onclick={openPopup} class="w-full" aria-label={m.project_card_popup_label()}>{m.project_card_show_more()}</Button>
 	</Card.Footer>
 </Card.Root>
 
