@@ -3,6 +3,9 @@
 	import type { Project } from '$lib/data/projects';
 	import { Github, X, Website } from '$lib/icons';
 	import { fade, scale } from 'svelte/transition';
+	import { getLocale } from '$lib/paraglide/runtime';
+
+	const locale = $derived(getLocale());
 
 	let { project, show = $bindable() }: { project: Project; show: boolean } = $props();
 
@@ -42,7 +45,7 @@
 				<!-- Left side panel - fixed 1/3 width -->
 				<div class="space-y-6">
 					<p class="prose prose-neutral dark:prose-invert max-w-none">
-						{project.shortDescription}
+						{project.shortDescriptions[locale] ?? project.shortDescriptions['en']}
 					</p>
 					<div class="flex gap-4 pt-2">
 						<Button size="icon" variant="outline" href={project.url} target="_blank">
@@ -59,7 +62,7 @@
 			<div class="w-full overflow-y-auto p-6 lg:w-2/3">
 				<!-- Right side panel - 2/3 width with overflow -->
 				<article class="prose prose-neutral dark:prose-invert max-w-none">
-					{@html project.description}
+					{@html project.descriptions[locale] ?? project.descriptions['en'] ?? ''}
 				</article>
 			</div>
 		</div>

@@ -4,9 +4,11 @@
 	import type { Project } from '$lib/data/projects';
 	import ProjectPopup from './projectPopup.svelte';
 	import * as Card from '$lib/components/ui/card';
-	// file downloaded from https://github.com/anuraghazra/github-readme-stats/blob/master/src/common/languageColors.json
 	import languageColors from '$lib/data/languageColors.json';
 	import { m } from '$lib/paraglide/messages.js';
+	import { getLocale } from '$lib/paraglide/runtime';
+
+	const locale = $derived(getLocale());
 
 	function getLanguageColor(language: string): string {
 		return language in languageColors
@@ -35,7 +37,9 @@
 		{#if project.thumbnail}
 			<img src={project.thumbnail.src} alt={project.thumbnail.alt} class="mb-4 rounded-md" />
 		{/if}
-		<Card.Description class="line-clamp-3">{project.shortDescription}</Card.Description>
+		<Card.Description class="line-clamp-3">
+			{project.shortDescriptions[locale] ?? project.shortDescriptions['en']}
+		</Card.Description>
 	</Card.Content>
 	<Card.Footer class="mt-auto pt-4">
 		<Button onclick={openPopup} class="w-full" aria-label={m.project_card_popup_label()}>{m.project_card_show_more()}</Button>

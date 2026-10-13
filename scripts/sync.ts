@@ -10,7 +10,7 @@ import rehypeStringify from 'rehype-stringify';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
-import type { Project } from '../src/lib/data/projects';
+import type { ProjectJson } from '../src/lib/data/projects';
 
 /**
  * Configuration module for the sync script
@@ -42,7 +42,7 @@ class Config {
 		// File paths - resolved relative to script location
 		this.descriptionDir = join(
 			dirname(fileURLToPath(import.meta.url)),
-			'../src/lib/data/description/projects'
+			'../src/lib/content/en/projects'
 		);
 		this.projectsJsonPath = join(
 			dirname(fileURLToPath(import.meta.url)),
@@ -71,7 +71,7 @@ const logger = {
 const config = new Config();
 const octokit = new Octokit({ auth: config.githubAccessToken });
 
-type ProjectScript = Omit<Project, 'description'>;
+type ProjectScript = ProjectJson;
 
 /**
  * turning markdown to html with syntax highlighting and formatting
@@ -164,27 +164,23 @@ async function downloadAndSaveReadme(repoName: string) {
 	logger.info(`Processing README for ${repoName}`);
 
 	try {
-		// Get the README.md content from GitHub
 		const { data } = await octokit.rest.repos.getContent({
 			owner: config.githubUsername,
 			repo: repoName,
 			path: 'README.md'
 		});
 
-		// Validate response format
 		if (!('content' in data) || !('encoding' in data)) {
 			throw new Error('Invalid GitHub API response format');
 		}
 		const fileData = data as { content: string; encoding: string };
 
-		// Decode content and convert to HTML in a single flow
 		if (fileData.encoding !== 'base64') {
 			throw new Error(`Unsupported encoding: ${fileData.encoding}`);
 		}
 		const markdown = Buffer.from(fileData.content, 'base64').toString('utf-8');
 		const html = await markdownToHtml(markdown);
 
-		// Create output path and write file
 		const outputPath = join(config.descriptionDir, `${repoName}.html`);
 		await writeFile(outputPath, html, 'utf-8');
 
@@ -193,6 +189,41 @@ async function downloadAndSaveReadme(repoName: string) {
 	} catch (error) {
 		const errorMessage = error instanceof Error ? error.message : 'Unknown error';
 		logger.error(`Failed to process README for ${repoName}: ${errorMessage}`);
+	}
+}
+
+/**
+ * Attempts to download the README.fr.md file from a repository, converts it to HTML,
+ * and saves it as the French description. Silently skips if no French README exists.
+ *
+ * @param repoName The name of the repository
+ */
+async function downloadAndSaveFrenchReadme(repoName: string) {
+	try {
+		const { data } = await octokit.rest.repos.getContent({
+			owner: config.githubUsername,
+			repo: repoName,
+			path: 'README.fr.md'
+		});
+
+		if (!('content' in data) || !('encoding' in data)) {
+			return;
+		}
+		const fileData = data as { content: string; encoding: string };
+
+		if (fileData.encoding !== 'base64') {
+			return;
+		}
+		const markdown = Buffer.from(fileData.content, 'base64').toString('utf-8');
+		const html = await markdownToHtml(markdown);
+
+		const frDir = join(config.descriptionDir, '../../fr/projects');
+		const outputPath = join(frDir, `${repoName}.html`);
+		await writeFile(outputPath, html, 'utf-8');
+
+		logger.success(`Saved French HTML description for ${repoName}`);
+	} catch {
+		logger.skip(`No French README found for ${repoName}`);
 	}
 }
 
@@ -312,11 +343,11 @@ async function syncProjects(forceUpdate = false) {
 		if (projectsToUpdate.length > 0) {
 			logger.step(4, 'Downloading updated README files');
 
-			// Process updates in parallel with controlled concurrency
 			await Promise.all(
 				projectsToUpdate.map(async (slug) => {
 					try {
 						await downloadAndSaveReadme(slug);
+						await downloadAndSaveFrenchReadme(slug);
 					} catch (error) {
 						logger.warn(`Could not download README for ${slug}, continuing with next project`);
 					}
