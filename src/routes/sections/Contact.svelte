@@ -16,8 +16,4 @@
 			</div>
 		</div>
 	</div>
-	<div class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
-		<a href="mailto:shayandelbari0@gmail.com" class="hover:underline">shayandelbari0@gmail.com</a>
-		<span>Montreal, QC</span>
-	</div>
 </div>
